@@ -1,0 +1,13 @@
+# Archives and heavy bundles
+*.zip
+*.tar.gz
+
+# System files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary / logs
+*.log

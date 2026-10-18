@@ -1,0 +1,12 @@
+{
+  "name": "smooth-scroll-animation",
+  "version": "1.0.0",
+  "description": "High performance 60fps smooth scroll-based frame animation canvas",
+  "scripts": {
+    "start": "npx serve -l 3000 .",
+    "dev": "npx serve -l 3000 ."
+  },
+  "keywords": ["canvas", "scroll-animation", "lenis", "frames"],
+  "author": "",
+  "license": "ISC"
+}

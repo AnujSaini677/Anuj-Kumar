@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Anuj Kumar — AI &amp; Software Developer</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+
+  <!-- Minimal Preloader Overlay -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <div class="loader-percent" id="loader-percent">0%</div>
+      <div class="loader-bar-bg">
+        <div class="loader-bar-fill" id="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Canvas Viewport (Fixed Behind Content) -->
+  <div id="canvas-container">
+    <canvas id="animation-canvas"></canvas>
+  </div>
+
+  <!-- Cinematic Vignette & Depth Gradient -->
+  <div class="cinematic-vignette"></div>
+
+  <!-- Navigation Bar (Clean & Plain) -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-name">ANUJ KUMAR</span>
+    </div>
+    <div class="nav-right">
+      <a href="#contact" class="nav-contact-btn">
+        GET IN TOUCH <span class="arrow-icon">→</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Content Layers Floating Over Animation -->
+  <main class="content-wrapper">
+
+    <!-- 1. HERO SECTION (Minimalist, Plain & Focused on Resume Objective) -->
+    <section id="hero" class="hero-section hero-plain">
+      <div class="hero-plain-content">
+        <div class="hero-ai-tag">
+          <span class="hero-ai-dot"></span>
+          AI &amp; SOFTWARE DEVELOPER
+        </div>
+        <h1 class="hero-plain-name">ANUJ KUMAR</h1>
+        <p class="hero-plain-line">
+          Motivated developer exploring AI Engineering, Machine Learning, and Software Development. Skilled in Python, C, SQL, and Web Technologies with a passion for building innovative systems.
+        </p>
+      </div>
+
+      <!-- Scroll Down Hint Indicator -->
+      <div class="scroll-hint" id="scroll-hint">
+        <div class="scroll-mouse-wheel">
+          <div class="scroll-mouse-dot"></div>
+        </div>
+        <span class="scroll-hint-text">Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- 2. SELECTED PROJECTS (From Resume) -->
+    <section id="projects" class="projects-section glass-panel">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-tag">FEATURED WORK</span>
+            <h2 class="section-heading">SELECTED PROJECTS</h2>
+          </div>
+          <a href="https://github.com/AnujSaini677" target="_blank" rel="noopener" class="view-all-link">
+            GITHUB REPOSITORIES <span class="arrow-icon">→</span>
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 01: AI Chatbot -->
+          <article class="project-card">
+            <div class="project-image-box">
+              <img src="assets/ai_vision.jpg" alt="AI Chatbot Project in Python" class="project-img">
+              <div class="project-overlay-badge">
+                <span class="badge-brand">AI CHATBOT</span>
+                <span class="badge-title">PYTHON NLP</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <div class="project-meta">
+                <span class="project-index">01</span>
+                <div class="project-names">
+                  <h3 class="project-title">AI CHATBOT</h3>
+                  <span class="project-category">PYTHON · NLP · RULE ENGINE</span>
+                </div>
+              </div>
+              <a href="https://github.com/AnujSaini677" target="_blank" rel="noopener" class="project-arrow-btn" aria-label="View on GitHub">→</a>
+            </div>
+          </article>
+
+          <!-- Project 02: Portfolio Website -->
+          <article class="project-card">
+            <div class="project-image-box">
+              <img src="assets/ai_neural.jpg" alt="Scroll Animation Portfolio Website" class="project-img">
+              <div class="project-overlay-badge">
+                <span class="badge-brand">PORTFOLIO</span>
+                <span class="badge-title">HTML · CSS · JS</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <div class="project-meta">
+                <span class="project-index">02</span>
+                <div class="project-names">
+                  <h3 class="project-title">PORTFOLIO WEBSITE</h3>
+                  <span class="project-category">HTML5 · CSS3 · JS CANVAS · LENIS</span>
+                </div>
+              </div>
+              <a href="#hero" class="project-arrow-btn" aria-label="Current website">→</a>
+            </div>
+          </article>
+
+          <!-- Project 03: Student Management System -->
+          <article class="project-card">
+            <div class="project-image-box">
+              <img src="assets/ai_workspace.jpg" alt="Student Management System Project" class="project-img">
+              <div class="project-overlay-badge">
+                <span class="badge-brand">STUDENT SYSTEM</span>
+                <span class="badge-title">PYTHON &amp; SQL</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <div class="project-meta">
+                <span class="project-index">03</span>
+                <div class="project-names">
+                  <h3 class="project-title">STUDENT RECORD SYSTEM</h3>
+                  <span class="project-category">PYTHON · SQL DATABASE · C LOGIC</span>
+                </div>
+              </div>
+              <a href="https://github.com/AnujSaini677" target="_blank" rel="noopener" class="project-arrow-btn" aria-label="View on GitHub">→</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION, SKILLS & WORKFLOW SECTION (From Resume) -->
+    <section id="experience-process" class="experience-section glass-panel">
+      <div class="section-container bento-container">
+        
+        <!-- Column 1: Education & Certifications -->
+        <div class="bento-col education-skills-col">
+          <div class="bento-box">
+            <h2 class="sub-section-title">EDUCATION &amp; SKILLS</h2>
+            
+            <div class="education-block">
+              <h4 class="block-label">EDUCATION</h4>
+              
+              <div class="timeline-entry">
+                <div class="entry-header">
+                  <span class="degree-title">BCA (AI &amp; Data Science)</span>
+                  <span class="entry-period">2025 — 2028</span>
+                </div>
+                <span class="institution-name">Graphic Era Hill University, Haldwani Campus (CGPA: Ongoing)</span>
+              </div>
+
+              <div class="timeline-entry">
+                <div class="entry-header">
+                  <span class="degree-title">Class XII (PCM)</span>
+                  <span class="entry-period">Gyandeep Global School · 65%</span>
+                </div>
+                <span class="institution-name">Physics, Chemistry, Mathematics</span>
+              </div>
+
+              <div class="timeline-entry">
+                <div class="entry-header">
+                  <span class="degree-title">Class X</span>
+                  <span class="entry-period">Gyandeep Global School · 65%</span>
+                </div>
+                <span class="institution-name">High School Board Examination</span>
+              </div>
+            </div>
+
+            <div class="skills-block">
+              <h4 class="block-label">TECHNICAL SKILLS</h4>
+              <div class="skills-tags">
+                <span class="skill-tag">PYTHON</span>
+                <span class="skill-tag">C PROGRAMMING</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">AI/ML BASICS</span>
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">CSS</span>
+                <span class="skill-tag">JAVASCRIPT</span>
+                <span class="skill-tag">GIT &amp; GITHUB</span>
+                <span class="skill-tag">VIDEO EDITING</span>
+              </div>
+            </div>
+
+            <div class="skills-block" style="margin-top: 24px;">
+              <h4 class="block-label">CERTIFICATIONS &amp; LANGUAGES</h4>
+              <div class="skills-tags">
+                <span class="skill-tag">PYTHON CERTIFICATION</span>
+                <span class="skill-tag">SQL CERTIFICATION</span>
+                <span class="skill-tag">WEB DEVELOPMENT CERTIFICATION</span>
+                <span class="skill-tag">HINDI (FLUENT)</span>
+                <span class="skill-tag">ENGLISH (PROFICIENT)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Workflow & Engineering Lifecycle -->
+        <div class="bento-col work-process-col">
+          <div class="bento-box">
+            <h2 class="sub-section-title">WORK PROCESS</h2>
+            
+            <div class="process-timeline">
+              <!-- Step 01 -->
+              <div class="process-step">
+                <div class="step-num-icon">
+                  <span class="step-number">01</span>
+                  <span class="step-svg-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  </span>
+                </div>
+                <div class="step-details">
+                  <h4 class="step-title">REQUIREMENTS &amp; LOGIC</h4>
+                  <p class="step-desc">Analyzing problem statements, designing data flow diagrams, and structuring algorithmic logic.</p>
+                </div>
+              </div>
+
+              <!-- Step 02 -->
+              <div class="process-step">
+                <div class="step-num-icon">
+                  <span class="step-number">02</span>
+                  <span class="step-svg-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                  </span>
+                </div>
+                <div class="step-details">
+                  <h4 class="step-title">DATABASE ARCHITECTURE</h4>
+                  <p class="step-desc">Organizing relational schemas, table relationships, and writing optimized SQL queries.</p>
+                </div>
+              </div>
+
+              <!-- Step 03 -->
+              <div class="process-step">
+                <div class="step-num-icon">
+                  <span class="step-number">03</span>
+                  <span class="step-svg-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  </span>
+                </div>
+                <div class="step-details">
+                  <h4 class="step-title">DEVELOPMENT &amp; CODING</h4>
+                  <p class="step-desc">Implementing clean code in Python and C, crafting responsive frontends with HTML, CSS &amp; JS.</p>
+                </div>
+              </div>
+
+              <!-- Step 04 -->
+              <div class="process-step">
+                <div class="step-num-icon">
+                  <span class="step-number">04</span>
+                  <span class="step-svg-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  </span>
+                </div>
+                <div class="step-details">
+                  <h4 class="step-title">AI INTEGRATION</h4>
+                  <p class="step-desc">Integrating chatbot intelligence, automation scripts, and exploring machine learning models.</p>
+                </div>
+              </div>
+
+              <!-- Step 05 -->
+              <div class="process-step">
+                <div class="step-num-icon">
+                  <span class="step-number">05</span>
+                  <span class="step-svg-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                  </span>
+                </div>
+                <div class="step-details">
+                  <h4 class="step-title">GIT &amp; DEPLOYMENT</h4>
+                  <p class="step-desc">Tracking commits, managing repositories on GitHub, and deploying live web solutions.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Philosophy Card & CTA -->
+        <div class="bento-col quote-col">
+          <div class="bento-box quote-card">
+            <span class="quote-mark">“</span>
+            <blockquote class="quote-text">
+              Passionate about building innovative software, mastering artificial intelligence, and continuously learning new technologies.
+            </blockquote>
+            <p class="quote-author">Anuj</p>
+            
+            <a href="https://github.com/AnujSaini677" target="_blank" rel="noopener" class="floating-circle-cta">
+              <div class="cta-inner">
+                <span class="cta-text">VISIT MY GITHUB PROFILE</span>
+                <span class="cta-arrow">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. CONTACT SECTION (With Resume Phone, Email, Location & GitHub) -->
+    <section id="contact" class="contact-section glass-panel">
+      <div class="section-container">
+        
+        <div class="contact-header">
+          <h2 class="contact-heading">LET'S CONNECT <span class="contact-plus">+</span></h2>
+          <p class="contact-intro">
+            Currently open for AI Engineering, Machine Learning, and Software Development internships and project opportunities. Feel free to reach out directly.
+          </p>
+        </div>
+
+        <div class="contact-body-grid">
+          <!-- Left Info Cards from Resume -->
+          <div class="contact-info-list">
+            <a href="mailto:anuj68285262@gmail.com" class="contact-pill">
+              <span class="contact-icon">✉</span>
+              <span class="contact-label">anuj68285262@gmail.com</span>
+              <span class="pill-arrow">↗</span>
+            </a>
+
+            <a href="tel:+917668095975" class="contact-pill">
+              <span class="contact-icon">📞</span>
+              <span class="contact-label">+91 7668095975</span>
+              <span class="pill-arrow">↗</span>
+            </a>
+
+            <a href="https://github.com/AnujSaini677" target="_blank" rel="noopener" class="contact-pill">
+              <span class="contact-icon">⚡</span>
+              <span class="contact-label">github.com/AnujSaini677</span>
+              <span class="pill-arrow">↗</span>
+            </a>
+
+            <div class="contact-pill static">
+              <span class="contact-icon">📍</span>
+              <span class="contact-label">Kashipur, Uttarakhand, India</span>
+            </div>
+
+            <div class="freelance-status-tag">
+              <span class="status-dot-red"></span>
+              OPEN FOR INTERNSHIPS &amp; OPPORTUNITIES
+            </div>
+          </div>
+
+          <!-- Right Workspace Visual -->
+          <div class="contact-visual">
+            <div class="workspace-card">
+              <img src="assets/ai_workspace.jpg" alt="Developer & AI Student Workspace Setup" class="workspace-img">
+              <div class="workspace-glow"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. COMPLETE SOLID AGENCY FOOTER (Clean & High-Contrast) -->
+    <footer class="main-site-footer">
+      <div class="footer-container">
+        <div class="footer-top-grid">
+          
+          <!-- Brand & Tagline Col -->
+          <div class="footer-brand-col">
+            <div class="footer-logo">
+              <span class="footer-logo-text">ANUJ KUMAR</span>
+              <span class="footer-logo-dot"></span>
+            </div>
+            <p class="footer-brand-desc">
+              Developer passionate about AI Engineering, Machine Learning, Python programming, and modern software development.
+            </p>
+            <div class="footer-badge-wrap">
+              <span class="footer-status-pill">
+                <span class="status-dot-pulse"></span>
+                KASHIPUR, UTTARAKHAND, INDIA
+              </span>
+            </div>
+          </div>
+
+          <!-- Navigation Links Col -->
+          <div class="footer-links-col">
+            <h4 class="footer-col-title">NAVIGATION</h4>
+            <ul class="footer-links-list">
+              <li><a href="#hero" class="footer-nav-link">Home</a></li>
+              <li><a href="#projects" class="footer-nav-link">Projects</a></li>
+              <li><a href="#experience-process" class="footer-nav-link">Education &amp; Skills</a></li>
+              <li><a href="#experience-process" class="footer-nav-link">Work Process</a></li>
+              <li><a href="#contact" class="footer-nav-link">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Connect / Profile Links Col -->
+          <div class="footer-links-col">
+            <h4 class="footer-col-title">CONNECT</h4>
+            <ul class="footer-links-list">
+              <li><a href="https://github.com/AnujSaini677" target="_blank" rel="noopener" class="footer-social-link">GitHub Profile <span class="ext-arrow">↗</span></a></li>
+              <li><a href="mailto:anuj68285262@gmail.com" class="footer-social-link">Direct Email <span class="ext-arrow">↗</span></a></li>
+              <li><a href="tel:+917668095975" class="footer-social-link">Call / WhatsApp <span class="ext-arrow">↗</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Direct Inquiry Col -->
+          <div class="footer-inquiry-col">
+            <h4 class="footer-col-title">GET IN TOUCH</h4>
+            <p class="footer-inquiry-text">Seeking opportunities in AI Engineering, Machine Learning, and Software Development.</p>
+            <a href="mailto:anuj68285262@gmail.com" class="footer-email-btn">
+              <span>anuj68285262@gmail.com</span>
+              <span class="email-btn-arrow">→</span>
+            </a>
+            <div class="footer-time-badge">
+              <span class="time-clock-icon">📍</span>
+              <span class="time-text">Kashipur, Uttarakhand, India · IST</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom-bar">
+          <p class="footer-copyright">© 2026 ANUJ KUMAR. ALL RIGHTS RESERVED.</p>
+          <div class="footer-bottom-tags">
+            <span class="footer-tag-item">AI &amp; SOFTWARE DEVELOPER</span>
+            <span class="footer-tag-sep">/</span>
+            <span class="footer-tag-item">PYTHON · C · SQL</span>
+            <span class="footer-tag-sep">/</span>
+            <span class="footer-tag-item">239 FRAMES 24FPS</span>
+          </div>
+          <button id="back-to-top-btn" class="back-to-top-btn" aria-label="Back to top">
+            <span>BACK TO TOP</span>
+            <span class="back-to-top-arrow">↑</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- HUD Frame Counter (Minimalist in bottom right) -->
+  <div class="hud-counter" id="hud-counter">
+    <span class="hud-counter-dot"></span>
+    FRAME 001 / 239 &nbsp;·&nbsp; 0%
+  </div>
+
+  <!-- Bottom Scrub Progress Indicator -->
+  <div class="progress-track" title="Click or drag to scrub animation">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Lenis Momentum Smooth Scroll Library -->
+  <script src="lenis.min.js"></script>
+  <!-- Core Animation & Interactive Controller -->
+  <script src="main.js?v=5"></script>
+</body>
+</html>

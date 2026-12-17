@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPath | Cyber Attack Risk Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div>
+                <h2>CyberPath</h2>
+                <span>Risk Analyzer</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#events">Security Events</a>
+            <a href="#graph">Attack Graph</a>
+            <a href="#algorithms">Algorithms</a>
+            <a href="#risk">Risk Analysis</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot" id="sidebar-status-dot"></span>
+            <span id="sidebar-status-text">System Active</span>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="small-label">CYBERSECURITY ANALYSIS</p>
+                <h1>Cyber Attack Graph &amp; Risk Path Analyzer</h1>
+                <p class="subtitle">
+                    Analyze security events, network exposure and attack paths
+                    using Data Structure algorithms.
+                </p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot" id="topbar-status-dot"></span>
+                <span id="topbar-status-text">Connecting...</span>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">OVERVIEW</p>
+                    <h2>Security Dashboard</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card risk-card">
+                    <div class="stat-top">
+                        <span>Overall Risk</span>
+                        <span class="card-icon">!</span>
+                    </div>
+
+                    <div class="stat-value"><span class="score-number" id="overall-risk-score">--</span><span>/100</span></div>
+                    <div class="risk-label" id="overall-risk-label">LOADING</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Security Events</span>
+                        <span class="card-icon">◉</span>
+                    </div>
+
+                    <div class="stat-value" id="security-event-count">0</div>
+                    <p class="stat-description">Recorded events</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Network Nodes</span>
+                        <span class="card-icon">◇</span>
+                    </div>
+
+                    <div class="stat-value" id="network-node-count">0</div>
+                    <p class="stat-description">Graph nodes</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Attack Edges</span>
+                        <span class="card-icon">↗</span>
+                    </div>
+
+                    <div class="stat-value" id="network-edge-count">0</div>
+                    <p class="stat-description">Network connections</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECURITY EVENTS -->
+        <section id="events" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">MODULE 1</p>
+                    <h2>Security Event History</h2>
+                </div>
+
+                <span class="module-badge">Database</span>
+            </div>
+
+            <form id="event-form" class="inline-form">
+                <input
+                    type="text"
+                    id="event-description"
+                    placeholder="Describe security event (e.g., Suspicious SSH brute force)"
+                    required
+                >
+                <select id="event-severity" aria-label="Event severity">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High" selected>High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+                <button type="submit">Record Event</button>
+            </form>
+            <p id="event-form-status" class="form-feedback" aria-live="polite"></p>
+
+            <div class="event-table">
+
+                <div class="table-header">
+                    <span>Event ID</span>
+                    <span>Event</span>
+                    <span>Severity</span>
+                    <span>Recorded At</span>
+                </div>
+
+                <div id="event-list"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ATTACK GRAPH -->
+        <section id="graph" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">MODULE 2</p>
+                    <h2>Attack Graph</h2>
+                    <p class="section-description">
+                        Network represented as a weighted graph using nodes and edges.
+                    </p>
+                </div>
+
+                <span class="module-badge">Graph</span>
+            </div>
+
+            <div class="graph-card">
+
+                <div class="graph-info">
+                    <div>
+                        <span>Nodes</span>
+                        <strong id="graph-node-count">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Edges</span>
+                        <strong id="graph-edge-count">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Structure</span>
+                        <strong>Adjacency List</strong>
+                    </div>
+                </div>
+
+                <div class="attack-graph">
+                    <svg id="attack-graph-svg" viewBox="0 0 900 400"></svg>
+                </div>
+
+                <div class="graph-controls">
+                    <form id="node-form" class="compact-form">
+                        <h4>Add Network Node</h4>
+                        <div class="compact-fields">
+                            <input type="text" id="node-name" placeholder="Node name (e.g., VPN)" required>
+                            <input type="number" id="node-risk" min="1" max="10" value="6" title="Node risk (1-10)" required>
+                            <button type="submit">Add Node</button>
+                        </div>
+                    </form>
+
+                    <form id="edge-form" class="compact-form">
+                        <h4>Add Attack Edge</h4>
+                        <div class="compact-fields">
+                            <select id="edge-source" aria-label="Source node"></select>
+                            <select id="edge-target" aria-label="Target node"></select>
+                            <input type="number" id="edge-weight" min="0" step="1" value="50" title="Edge weight" required>
+                            <button type="submit">Connect</button>
+                        </div>
+                    </form>
+                </div>
+                <p id="graph-form-status" class="form-feedback graph-feedback" aria-live="polite"></p>
+            </div>
+        </section>
+
+
+        <!-- ALGORITHMS -->
+        <section id="algorithms" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">MODULES 3–5</p>
+                    <h2>Graph Algorithms</h2>
+                    <p class="section-description">
+                        Data Structure algorithms used for attack path analysis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="algorithm-controls">
+                <label>
+                    <span>Start Node</span>
+                    <select id="algo-start"></select>
+                </label>
+                <label>
+                    <span>Destination Node</span>
+                    <select id="algo-goal"></select>
+                </label>
+                <button type="button" id="clear-path-btn" class="secondary-button">Clear Highlight</button>
+            </div>
+
+            <div class="algorithm-grid">
+
+                <div class="algorithm-card">
+                    <div class="algorithm-number">01</div>
+
+                    <div class="algorithm-title">
+                        <h3>BFS</h3>
+                        <span>Breadth First Search</span>
+                    </div>
+
+                    <p>
+                        Finds the shortest-hop path level by level from the
+                        starting point.
+                    </p>
+
+                    <div class="algorithm-result">
+                        <span>Starting Node</span>
+                        <strong class="algo-start-label">Internet</strong>
+                    </div>
+
+                    <div class="algorithm-result">
+                        <span>Destination</span>
+                        <strong class="algo-goal-label">Database</strong>
+                    </div>
+                </div>
+
+
+                <div class="algorithm-card">
+                    <div class="algorithm-number">02</div>
+
+                    <div class="algorithm-title">
+                        <h3>DFS</h3>
+                        <span>Depth First Search</span>
+                    </div>
+
+                    <p>
+                        Explores one attack path deeply before
+                        backtracking.
+                    </p>
+
+                    <div class="algorithm-result">
+                        <span>Starting Node</span>
+                        <strong class="algo-start-label">Internet</strong>
+                    </div>
+
+                    <div class="algorithm-result">
+                        <span>Destination</span>
+                        <strong class="algo-goal-label">Database</strong>
+                    </div>
+                </div>
+
+
+                <div class="algorithm-card dijkstra-card">
+                    <div class="algorithm-number">03</div>
+
+                    <div class="algorithm-title">
+                        <h3>Dijkstra</h3>
+                        <span>Risk-Aware Path Analysis</span>
+                    </div>
+
+                    <p>
+                        Calculates the lowest-cost path using
+                        connection weights.
+                    </p>
+
+                    <div class="algorithm-result">
+                        <span>Source</span>
+                        <strong class="algo-start-label">Internet</strong>
+                    </div>
+
+                    <div class="algorithm-result">
+                        <span>Target</span>
+                        <strong class="algo-goal-label">Database</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="algorithm-message" class="algorithm-message" hidden></div>
+
+        </section>
+
+
+        <!-- RISK ANALYSIS -->
+        <section id="risk" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-tag">RISK ANALYSIS</p>
+                    <h2>Threat Assessment</h2>
+                </div>
+            </div>
+
+            <div class="risk-layout">
+
+                <div class="risk-panel">
+
+                    <div class="risk-circle" id="risk-gauge">
+                        <div>
+                            <strong id="risk-gauge-value">--</strong>
+                            <span>/100</span>
+                        </div>
+                    </div>
+
+                    <h3 id="risk-gauge-level">ASSESSING</h3>
+
+                    <p id="risk-gauge-description">
+                        Calculated live from network node exposure and active security events.
+                    </p>
+
+                </div>
+
+
+                <div class="danger-panel">
+
+                    <p class="section-tag">HIGHEST SEVERITY EVENT</p>
+
+                    <h2 id="danger-event-title">Loading...</h2>
+
+                    <div class="danger-details">
+
+                        <div>
+                            <span>Event ID</span>
+                            <strong id="danger-event-id">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Recorded At</span>
+                            <strong id="danger-event-time">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Computed Risk</span>
+                            <strong id="danger-event-risk">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Threat Level</span>
+                            <strong id="danger-event-level" class="critical-text">--</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="risk-calculator-card">
+                <div>
+                    <p class="section-tag">INTERACTIVE RISK ENGINE</p>
+                    <h3>Calculate Custom Node &amp; Event Risk</h3>
+                </div>
+                <form id="risk-form" class="inline-form">
+                    <label class="field-group">
+                        <span>Node Risk (1–10)</span>
+                        <input type="number" id="calc-node-risk" min="1" max="10" value="8" required>
+                    </label>
+                    <label class="field-group">
+                        <span>Event Severity</span>
+                        <select id="calc-severity">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical" selected>Critical</option>
+                        </select>
+                    </label>
+                    <button type="submit">Calculate Risk</button>
+                </form>
+                <div id="risk-calc-result" class="risk-calc-result" hidden></div>
+            </div>
+
+        </section>
+
+
+        <footer>
+            <div>
+                <strong>CyberPath</strong>
+                <span>Cyber Attack Graph &amp; Risk Path Analyzer</span>
+            </div>
+
+            <p>Data Structures Based PBL Project</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
